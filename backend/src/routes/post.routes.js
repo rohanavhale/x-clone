@@ -1,24 +1,10 @@
-// import express from 'express';
-// import { getPost, getPosts, getUserPosts } from '../controller/post.controller.js';
-// import { protectRoute } from '../middleware/auth.middleware.js';
 
-// const router = express.Router();
-
-// // public routes 
-// router.get('/',getPosts)
-// router.get("/:postId", getPost)
-// router.get("/user/:username", getUserPosts);
-
-// // protected routes
-// router.post('/',protectRoute, createPost)
-
-
-// export default router;
 
 import express from 'express';
 import { getPost, getPosts, getUserPosts, createPost, likePost, deletePost } from '../controller/post.controller.js';
 import { protectRoute } from '../middleware/auth.middleware.js';
-import { upload }from '../middleware/upload.middleware.js';
+import  upload from '../middleware/upload.middleware.js';
+
 
 const router = express.Router();
 
@@ -32,4 +18,4 @@ router.post('/', protectRoute,upload.single("image"), createPost);
 router.post('/:postId/like',protectRoute ,likePost)
 router.delete('/:postId',protectRoute, deletePost);
 
-export default router; // ✅ ES module default export
+export default router; 
