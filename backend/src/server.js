@@ -4,6 +4,7 @@ import {clerkMiddleware} from '@clerk/express'
 
 import userRoutes from './routes/user.route.js'
 import postRoutes from './routes/post.routes.js'
+import commentRoutes from './routes/comment.route.js'
 
 import { ENV } from './config/env.js'
 import { connectDB } from './config/db.js'
@@ -19,6 +20,7 @@ app.use(clerkMiddleware())
 app.get('/',(req,res)=> res.send("hello from server"))
 app.use("/api/users",userRoutes)
 app.use("/api/posts",postRoutes)
+app.use("/api/comments",commentRoutes)
 
 // Error handling middleware
 app.use((err, req, res, next) => {

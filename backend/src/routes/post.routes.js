@@ -1,7 +1,7 @@
 
 
 import express from 'express';
-import { getPost, getPosts, getUserPosts, createPost, likePost, deletePost } from '../controller/post.controller.js';
+import { getPost, getPosts, getUserPosts, createPost, likePost, deletePost } from '../controllers/post.controller.js';
 import { protectRoute } from '../middleware/auth.middleware.js';
 import  upload from '../middleware/upload.middleware.js';
 
